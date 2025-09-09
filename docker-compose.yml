@@ -1,0 +1,14 @@
+
+services:
+  book-catalog:
+    build: ./book-catalog
+    ports:
+      - "8081:8081"
+  borrowing-service:
+    build: ./borrowing-service
+    environment:
+      - CATALOG_BASE_URL=http://book-catalog:8081
+    ports:
+      - "8082:8082"
+    depends_on:
+      - book-catalog
